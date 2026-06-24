@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name WTR Lab Uncensor
 // @description Replaces censored words with their uncensored counterparts on wtr-lab.com chapter pages for a better reading experience, without breaking site functionality.
-// @version 1.2.2
+// @version 1.2.3
 // @author MasuRii
 // @supportURL https://github.com/MasuRii/wtr-lab-uncensor/issues
 // @match https://wtr-lab.com/en/novel/*/*/*
@@ -316,7 +316,21 @@ __webpack_require__.r(__webpack_exports__);
  */
 
 
+/** Primary target: the element that holds the rendered chapter text. */
 const CHAPTER_BODY_SELECTOR = ".chapter-body";
+/**
+ * Additional selectors whose injection signals new chapter content during SPA
+ * navigation. The site may add a `.chapter-tracker`, `.chapter-container`, or
+ * individual `.wtr-line` / `[data-line]` elements before the `.chapter-body`
+ * is fully present, so observing all of them avoids missing content loads.
+ */
+const CONTENT_SELECTORS = [
+    ".chapter-body",
+    ".chapter-tracker",
+    ".chapter-container",
+    ".wtr-line",
+    "[data-line]",
+].join(", ");
 const PROCESSED_MARKER = "data-uncensor-processed";
 // Build a fast lookup map: { "c*nsored": "uncensored" }.
 const replacementMap = _censorData__WEBPACK_IMPORTED_MODULE_0__.CENSOR_DATA.reduce((acc, item) => {
@@ -388,7 +402,7 @@ function observeChapterMutations() {
                 for (const node of mutation.addedNodes) {
                     if (node.nodeType === Node.ELEMENT_NODE) {
                         const element = node;
-                        if (element.matches(CHAPTER_BODY_SELECTOR) || element.querySelector(CHAPTER_BODY_SELECTOR)) {
+                        if (element.matches(CONTENT_SELECTORS) || element.querySelector(CONTENT_SELECTORS)) {
                             setTimeout(processAllVisibleChapters, 250);
                             return;
                         }

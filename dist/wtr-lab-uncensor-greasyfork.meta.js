@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name WTR Lab Uncensor
 // @description Replaces censored words with their uncensored counterparts on wtr-lab.com chapter pages for a better reading experience, without breaking site functionality.
-// @version 1.2.2
+// @version 1.2.3
 // @author MasuRii
 // @supportURL https://github.com/MasuRii/wtr-lab-uncensor/issues
 // @match https://wtr-lab.com/en/novel/*/*/*
