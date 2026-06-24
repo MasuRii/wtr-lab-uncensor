@@ -1,0 +1,52 @@
+{
+  "name": "wtr-lab-uncensor",
+  "version": "1.2.2",
+  "description": "Replaces censored words with their uncensored counterparts on wtr-lab.com chapter pages for a better reading experience, without breaking site functionality.",
+  "author": "MasuRii",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/MasuRii/wtr-lab-uncensor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MasuRii/wtr-lab-uncensor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MasuRii/wtr-lab-uncensor/issues"
+  },
+  "keywords": [
+    "userscript",
+    "greasyfork",
+    "wtr-lab",
+    "uncensor",
+    "censorship",
+    "reading",
+    "novel",
+    "tampermonkey"
+  ],
+  "scripts": {
+    "build": "webpack --config webpack.config.cjs --config-name standard --mode=production && webpack --config webpack.config.cjs --config-name greasyfork --mode=development",
+    "build-greasyfork": "webpack --config webpack.config.cjs --config-name greasyfork --mode=development",
+    "dev": "webpack serve --config webpack.config.cjs --config-name standard --mode=development",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
+    "validate": "npm run typecheck && npm run lint && npm run build && node --check \"dist/wtr-lab-uncensor.user.js\" && node --check \"dist/wtr-lab-uncensor-greasyfork.user.js\" && node scripts/validate-userscript.cjs"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@eslint/js": "^10.0.1",
+    "babel-loader": "^9.2.1",
+    "eslint": "^10.4.1",
+    "globals": "^17.6.0",
+    "ts-loader": "^9.6.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.60.1",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3",
+    "webpack-dev-server": "^5.2.4",
+    "webpack-userscript": "^3.2.3"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}
