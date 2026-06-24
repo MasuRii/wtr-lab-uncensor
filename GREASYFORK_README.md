@@ -1,6 +1,6 @@
 # WTR Lab Uncensor
 
-[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg?style=for-the-badge)](https://github.com/MasuRii/wtr-lab-uncensor)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg?style=for-the-badge)](https://github.com/MasuRii/wtr-lab-uncensor)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://github.com/MasuRii/wtr-lab-uncensor/blob/main/LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6?logo=typescript&logoColor=white&style=for-the-badge)](https://www.typescriptlang.org/)
 [![Built with Webpack](https://img.shields.io/badge/Built%20with-Webpack-8DD6F9?logo=webpack&logoColor=white&style=for-the-badge)](https://webpack.js.org/)
@@ -17,9 +17,12 @@ A lightweight userscript that replaces censored words with their uncensored coun
 ### Censorship Removal
 
 - Automatic Replacement — detects censored tokens (e.g. f**k, sh*t, b*tch) in chapter text and restores the original words.
-- Comprehensive Dictionary — ships with an extensive list of censored/uncensored pairs covering profanity, slurs, and common obfuscation patterns.
-- Case-Sensitive Matching — preserves capitalization variants (e.g. F*CK to FUCK, f*cking to fucking).
-- Punctuation-Aware — handles censored tokens adjacent to punctuation and quotes.
+- Comprehensive Dictionary — ships with 174 canonical censored/uncensored pairs covering profanity, slurs, and common obfuscation patterns.
+- Case-Insensitive Matching with Case Reconstruction — all entries are lowercase; the engine reconstructs ALL-CAPS, Title-Case, or lowercase from the original censored token at replacement time.
+- Punctuation-Aware — word-boundary matching preserves surrounding punctuation, quotes, and whitespace; replacements never bleed into adjacent words.
+- Aho-Corasick Engine — uses an O(n+m) multi-pattern automaton instead of a giant alternation regex for faster, scalable matching.
+- Conservative Fallback Decoder — automatically decodes novel censored variants not in the dictionary when exactly one profanity word matches on length + preserved letter positions. Ambiguous tokens are left unchanged, guaranteeing ~0% false positives.
+- Expanded Profanity Coverage — 150-word fallback list sourced from Google-profanity-words, rominf/profanity-filter, the Surge AI profanity dataset, and Wiktionary censored spellings.
 
 ### Safe DOM Processing
 
